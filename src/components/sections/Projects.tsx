@@ -19,6 +19,8 @@ import CloseRoundedIcon from "@mui/icons-material/CloseRounded";
 import CodeRoundedIcon from "@mui/icons-material/CodeRounded";
 import WorkRoundedIcon from "@mui/icons-material/WorkRounded";
 import FavoriteRoundedIcon from "@mui/icons-material/FavoriteRounded";
+import AndroidRoundedIcon from "@mui/icons-material/AndroidRounded";
+import CardGiftcardRoundedIcon from "@mui/icons-material/CardGiftcardRounded";
 import GrassRoundedIcon from "@mui/icons-material/GrassRounded";
 import ProjectVideo from "./ProjectVideo";
 import Section from "../Section";
@@ -38,9 +40,48 @@ const projects: Array<{
     | { type: "vimeo"; id: string };
   links: {
     demo?: string;
+    /** Lien d'installation de l'appli ; le bouton reste masqué si vide. */
+    download?: string;
     code?: CodeLink[];
   };
 }> = [
+  {
+    title: "Calendrier de l’avent collaboratif",
+    icon: <CardGiftcardRoundedIcon />,
+    subtitle: "Projet perso, application mobile Android",
+    desc: [
+      "Une application pour partager un calendrier de l’avent en photos avec ses proches. On crée un canal ou on en rejoint un avec un code d’invitation, puis chaque membre y dépose une photo par jour.",
+      "Les photos des autres restent cachées jusqu’à l’heure d’ouverture du canal, puis se déballent comme des cadeaux animés. Ce que j’ai réalisé :",
+      "– application mobile en React Native avec Expo ;",
+      "– API NestJS avec authentification JWT et base PostgreSQL (TypeORM, Supabase) ;",
+      "– envoi des photos sur Cloudinary et déverrouillage à heure fixe ;",
+      "– notifications push envoyées par une tâche planifiée ;",
+      "– déploiement de l’API sur Render.",
+    ],
+    tech: [
+      "React Native",
+      "Expo",
+      "TypeScript",
+      "NestJS",
+      "PostgreSQL",
+      "Supabase",
+      "Cloudinary",
+    ],
+    links: {
+      // Coller ici le lien public de l'APK (profil EAS « preview »).
+      download: "",
+      code: [
+        {
+          label: "Front",
+          href: "https://github.com/DorineH/evant-calendar-front",
+        },
+        {
+          label: "Back",
+          href: "https://github.com/DorineH/evant-calendar-back",
+        },
+      ],
+    },
+  },
   {
     title: "Agrégateur d’offres d’emploi LinkedIn",
     icon: <WorkRoundedIcon />,
@@ -259,15 +300,15 @@ export default function Projects() {
     <Section
       id="projects"
       title="Mes projets"
-      intro="Ouvrez un dossier pour voir le projet, sa démo et son code."
+      intro="Ouvrez un dossier pour découvrir le projet et son code."
     >
       <Box
         sx={{
           display: "grid",
-          gap: { xs: 2.5, md: 6 },
+          gap: { xs: 2.5, md: 5 },
           gridTemplateColumns: {
             xs: "repeat(2, minmax(0, 1fr))",
-            md: "repeat(3, minmax(0, 1fr))",
+            md: "repeat(4, minmax(0, 1fr))",
           },
           justifyItems: "center",
         }}
@@ -364,7 +405,7 @@ export default function Projects() {
           </Stack>
         </DialogContent>
 
-        <DialogActions sx={{ p: 2 }}>
+        <DialogActions sx={{ p: 2, flexWrap: "wrap", gap: 1 }} disableSpacing>
           {active?.links?.demo && active.links.demo !== "#" && (
             <Button
               href={active.links.demo}
@@ -373,6 +414,18 @@ export default function Projects() {
               variant="contained"
             >
               Démo
+            </Button>
+          )}
+
+          {active?.links?.download && (
+            <Button
+              href={active.links.download}
+              target="_blank"
+              rel="noreferrer"
+              endIcon={<AndroidRoundedIcon />}
+              variant="contained"
+            >
+              Installer sur Android
             </Button>
           )}
 
