@@ -19,6 +19,8 @@ import CloseRoundedIcon from "@mui/icons-material/CloseRounded";
 import CodeRoundedIcon from "@mui/icons-material/CodeRounded";
 import WorkRoundedIcon from "@mui/icons-material/WorkRounded";
 import FavoriteRoundedIcon from "@mui/icons-material/FavoriteRounded";
+import AndroidRoundedIcon from "@mui/icons-material/AndroidRounded";
+import CardGiftcardRoundedIcon from "@mui/icons-material/CardGiftcardRounded";
 import GrassRoundedIcon from "@mui/icons-material/GrassRounded";
 import ProjectVideo from "./ProjectVideo";
 import Section from "../Section";
@@ -33,14 +35,59 @@ const projects: Array<{
   desc: string | string[];
   tech: string[];
   video?:
-    | { type: "url"; src: string }
+    | { type: "url"; src: string; portrait?: boolean; poster?: string }
     | { type: "youtube"; id: string }
     | { type: "vimeo"; id: string };
   links: {
     demo?: string;
+    /** Lien d'installation de l'appli ; le bouton reste masqué si vide. */
+    download?: string;
     code?: CodeLink[];
   };
 }> = [
+  {
+    title: "Calendrier de l’avent collaboratif",
+    icon: <CardGiftcardRoundedIcon />,
+    subtitle: "Projet perso, application mobile Android",
+    desc: [
+      "Une application pour partager un calendrier de l’avent en photos avec ses proches. On crée un canal ou on en rejoint un avec un code d’invitation, puis chaque membre y dépose une photo par jour.",
+      "Les photos des autres restent cachées jusqu’à l’heure d’ouverture du canal, puis se déballent comme des cadeaux animés. Ce que j’ai réalisé :",
+      "– application mobile en React Native avec Expo ;",
+      "– API NestJS avec authentification JWT et base PostgreSQL (TypeORM, Supabase) ;",
+      "– envoi des photos sur Cloudinary et déverrouillage à heure fixe ;",
+      "– notifications push envoyées par une tâche planifiée ;",
+      "– déploiement de l’API sur Render.",
+    ],
+    tech: [
+      "React Native",
+      "Expo",
+      "TypeScript",
+      "NestJS",
+      "PostgreSQL",
+      "Supabase",
+      "Cloudinary",
+    ],
+    video: {
+      type: "url",
+      src: "/video/calendrier_avent_demo.mp4",
+      poster: "/video/calendrier_avent_affiche.jpg",
+      portrait: true,
+    },
+    links: {
+      // Coller ici le lien public de l'APK (profil EAS « preview »).
+      download: "",
+      code: [
+        {
+          label: "Front",
+          href: "https://github.com/DorineH/evant-calendar-front",
+        },
+        {
+          label: "Back",
+          href: "https://github.com/DorineH/evant-calendar-back",
+        },
+      ],
+    },
+  },
   {
     title: "Agrégateur d’offres d’emploi LinkedIn",
     icon: <WorkRoundedIcon />,
@@ -169,12 +216,19 @@ function FolderCard({
           outline: "3px solid #5f412e",
           outlineOffset: 6,
         },
-        "@media (prefers-reduced-motion:reduce)": { "& *": { transition: "none !important" } },
+        "@media (prefers-reduced-motion:reduce)": {
+          "& *": { transition: "none !important" },
+        },
       }}
     >
       <Box
         aria-hidden
-        sx={{ position: "relative", width: "100%", aspectRatio: "10 / 7", perspective: 700 }}
+        sx={{
+          position: "relative",
+          width: "100%",
+          aspectRatio: "10 / 7",
+          perspective: 700,
+        }}
       >
         {/* Dos du dossier et onglet */}
         <Box
@@ -231,7 +285,9 @@ function FolderCard({
           {icon}
         </Box>
       </Box>
-      <Typography sx={{ textAlign: "center", fontWeight: 800, lineHeight: 1.3 }}>
+      <Typography
+        sx={{ textAlign: "center", fontWeight: 800, lineHeight: 1.3 }}
+      >
         {title}
       </Typography>
     </ButtonBase>
@@ -243,6 +299,8 @@ export default function Projects() {
   const [activeIdx, setActiveIdx] = React.useState<number | null>(null);
 
   const active = activeIdx === null ? null : projects[activeIdx];
+
+  const portrait = active?.video?.type === "url" && !!active.video.portrait;
 
   const handleOpen = (idx: number) => {
     setActiveIdx(idx);
@@ -259,15 +317,15 @@ export default function Projects() {
     <Section
       id="projects"
       title="Mes projets"
-      intro="Ouvrez un dossier pour voir le projet, sa démo et son code."
+      intro="Ouvrez un dossier pour découvrir le projet et son code."
     >
       <Box
         sx={{
           display: "grid",
-          gap: { xs: 2.5, md: 6 },
+          gap: { xs: 2.5, md: 5 },
           gridTemplateColumns: {
             xs: "repeat(2, minmax(0, 1fr))",
-            md: "repeat(3, minmax(0, 1fr))",
+            md: "repeat(4, minmax(0, 1fr))",
           },
           justifyItems: "center",
         }}
@@ -331,40 +389,43 @@ export default function Projects() {
         </DialogTitle>
 
         <DialogContent dividers>
-          <Stack spacing={2}>
-            <ProjectVideo video={active?.video} />
-            <Box>
-              <Typography variant="subtitle1" sx={{ fontWeight: 800, mb: 1 }}>
-                Description
-              </Typography>
+          <Stack
+            direction={portrait ? { xs: "column", md: "row" } : "column"}
+            spacing={portrait ? 4 : 2}
+          >
+            <ProjectVideo key={active?.title} video={active?.video} />
+            <Stack spacing={2}>
+              <Box>
+                <Typography variant="subtitle1" sx={{ fontWeight: 800, mb: 1 }}>
+                  Description
+                </Typography>
 
-              {Array.isArray(active?.desc) ? (
-                <Stack spacing={1}>
-                  {active?.desc.map((line, i) => (
-                    <Typography key={i} >
-                      {line}
-                    </Typography>
+                {Array.isArray(active?.desc) ? (
+                  <Stack spacing={1}>
+                    {active?.desc.map((line, i) => (
+                      <Typography key={i}>{line}</Typography>
+                    ))}
+                  </Stack>
+                ) : (
+                  <Typography>{active?.desc}</Typography>
+                )}
+              </Box>
+
+              <Box>
+                <Typography variant="subtitle1" sx={{ fontWeight: 800, mb: 1 }}>
+                  Technologies
+                </Typography>
+                <Stack direction="row" spacing={1} useFlexGap flexWrap="wrap">
+                  {active?.tech?.map((t) => (
+                    <Chip key={t} label={t} size="small" />
                   ))}
                 </Stack>
-              ) : (
-                <Typography>{active?.desc}</Typography>
-              )}
-            </Box>
-
-            <Box>
-              <Typography variant="subtitle1" sx={{ fontWeight: 800, mb: 1 }}>
-                Technologies
-              </Typography>
-              <Stack direction="row" spacing={1} useFlexGap flexWrap="wrap">
-                {active?.tech?.map((t) => (
-                  <Chip key={t} label={t} size="small" />
-                ))}
-              </Stack>
-            </Box>
+              </Box>
+            </Stack>
           </Stack>
         </DialogContent>
 
-        <DialogActions sx={{ p: 2 }}>
+        <DialogActions sx={{ p: 2, flexWrap: "wrap", gap: 1 }} disableSpacing>
           {active?.links?.demo && active.links.demo !== "#" && (
             <Button
               href={active.links.demo}
@@ -373,6 +434,18 @@ export default function Projects() {
               variant="contained"
             >
               Démo
+            </Button>
+          )}
+
+          {active?.links?.download && (
+            <Button
+              href={active.links.download}
+              target="_blank"
+              rel="noreferrer"
+              endIcon={<AndroidRoundedIcon />}
+              variant="contained"
+            >
+              Installer sur Android
             </Button>
           )}
 
