@@ -1,5 +1,7 @@
-:root {
-  scroll-behavior: smooth;
+@media (prefers-reduced-motion: no-preference) {
+  :root {
+    scroll-behavior: smooth;
+  }
 }
 
 /* Accent underline helper */
@@ -10,8 +12,7 @@
 @font-face {
   font-family: "Domino Brick";
   src:
-    url("/fonts/DominoBrick-aYy39.ttf") format("woff2"),
-    url("/fonts/DominoBrick-aYy39.ttf") format("woff");
+    url("/fonts/DominoBrick-aYy39.ttf") format("truetype");
   font-weight: 400;
   font-style: normal;
   font-display: swap;
@@ -28,8 +29,7 @@
 @font-face {
   font-family: "The Lego Movie";
   src:
-    url("/fonts/TheLegoMovie-lr7X.ttf") format("woff2"),
-    url("/fonts/TheLegoMovie-lr7X.ttf") format("woff");
+    url("/fonts/TheLegoMovie-lr7X.ttf") format("truetype");
   font-weight: 400;
   font-style: normal;
   font-display: swap;
@@ -49,15 +49,4 @@ body {
   background-position: center; /* Centre l'image */
   background-repeat: no-repeat; /* Pas de répétition */
   background-attachment: fixed; /* Effet fixe au scroll */
-}
-
-
-.desktop-break {
-  display: none;
-}
-
-@media (min-width: 900px) {
-  .desktop-break {
-    display: block;
-  }
 }

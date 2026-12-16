@@ -7,23 +7,24 @@ import { Analytics } from "@vercel/analytics/next"
 const inter = Inter({ subsets: ["latin"] });
 
 export const metadata: Metadata = {
+  metadataBase: new URL("https://portfolio-dorine-henry.vercel.app"),
   title: {
     default: "Dorine Henry – Développeuse Web Full‑Stack JS/TS",
     template: "%s | Dorine Henry",
   },
   description:
-    "Développeuse web full‑stack JavaScript/TypeScript (Next.js, React, NestJS, Node.js). 2 ans d'expérience en alternance. Disponible pour un CDI.",
+    "Développeuse web full‑stack JavaScript/TypeScript (Next.js, React, NestJS, Node.js). 2 ans et 4 mois d'alternance. Expérience en vente et en boulangerie. Basée à Bar-le-Duc, disponible immédiatement.",
   openGraph: {
     title: "Dorine Henry – Développeuse Web Full‑Stack JS/TS",
     description:
       "Front-end (Next.js, React, MUI) & Back-end (NestJS, Node, PostgreSQL). Tests (Cypress, Jest), CI/CD.",
-    url: "https://dorine-henry.dev",
+    url: "/",
     siteName: "Portfolio Dorine Henry",
     images: [
       {
-        url: "/lettre_D.jpg",
-        width: 1200,
-        height: 630,
+        url: "/photo_cv.jpg",
+        width: 768,
+        height: 1024,
         alt: "Dorine Henry – Portfolio",
       },
     ],

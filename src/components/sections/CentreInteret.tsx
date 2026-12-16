@@ -1,140 +1,93 @@
 "use client";
 
-import * as React from "react";
-import { Box, Container, Grid, Paper, Stack, Typography } from "@mui/material";
+import { Box, Typography } from "@mui/material";
 import MenuBookRoundedIcon from "@mui/icons-material/MenuBookRounded";
-import DirectionsCarFilledRoundedIcon from "@mui/icons-material/DirectionsCarFilledRounded";
+import AirportShuttleRoundedIcon from "@mui/icons-material/AirportShuttleRounded";
 import IceSkatingRoundedIcon from "@mui/icons-material/IceSkatingRounded";
+import BakeryDiningRoundedIcon from "@mui/icons-material/BakeryDiningRounded";
+import Section from "../Section";
+import { pastel } from "../Bricks";
 
-const BROWN = "#5f412e";
-
+// `move` : petit mouvement de l'icône au survol, propre à chaque activité.
 const items = [
   {
-    title: "LECTURE",
+    title: "Lecture",
     description: "Policier, suspense, thriller.",
     icon: <MenuBookRoundedIcon />,
+    move: "rotateY(50deg)",
   },
   {
-    title: "VOYAGE",
+    title: "Voyage",
     description: "Road trip en van, découverte et liberté.",
-    icon: <DirectionsCarFilledRoundedIcon />,
+    icon: <AirportShuttleRoundedIcon />,
+    move: "translateX(22px)",
   },
   {
-    title: "PATINAGE ARTISTIQUE",
+    title: "Patinage artistique",
     description: "Technique, grâce et persévérance.",
     icon: <IceSkatingRoundedIcon />,
+    move: "translateX(14px) rotate(-18deg)",
+  },
+  {
+    title: "Pâtisserie",
+    description: "Création de pains et de pâtisseries.",
+    icon: <BakeryDiningRoundedIcon />,
+    move: "translateY(-5px) scale(1.22)",
   },
 ];
 
 export default function CentreInteret() {
   return (
-    <Box
-      component="section"
-      id="centreInteret"
-      sx={{
-        position: "relative",
-        py: { xs: 4, md: 6 },
-        px: { xs: 2, md: 4 },
-        borderRadius: 2,
-        overflow: "hidden",
-      }}
-    >
-      <Typography variant="h2" gutterBottom className="the-lego-movie-title">
-        Centre interet
-      </Typography>
-
-      <Container maxWidth="lg" disableGutters sx={{ px: { xs: 0, md: 0 } }}>
-        <Grid container spacing={{ xs: 2, sm: 2.5, md: 3 }} alignItems="stretch">
-          {items.map((it) => (
-            <Grid
-              key={it.title}
-              size={{ xs: 12, sm: 6, md: 4 }} // ✅ mobile=1 col, tablette=2 col, desktop=3 col
-              sx={{ display: "flex" }}
+    <Section id="centreInteret" title="Loisirs">
+      <Box
+        sx={{
+          display: "grid",
+          gridTemplateColumns: { xs: "1fr", sm: "1fr 1fr", lg: "repeat(4, 1fr)" },
+          gap: 3,
+        }}
+      >
+        {items.map((it, i) => (
+          <Box
+            key={it.title}
+            sx={{
+              display: "flex",
+              gap: 2,
+              alignItems: "center",
+              "& svg": {
+                fontSize: 40,
+                transition: "transform 450ms cubic-bezier(.3,1.5,.5,1)",
+              },
+              "@media (hover:hover) and (prefers-reduced-motion:no-preference)": {
+                "&:hover svg": { transform: it.move },
+              },
+            }}
+          >
+            <Box
+              aria-hidden
+              sx={{
+                flex: "0 0 76px",
+                height: 76,
+                borderRadius: "8px",
+                display: "grid",
+                placeItems: "center",
+                bgcolor: pastel[i],
+                color: "primary.main",
+                overflow: "hidden",
+              }}
             >
-              <Paper
-                elevation={0}
-                sx={{
-                  flex: 1,
-                  display: "flex",
-                  flexDirection: "column",
-
-                  // ✅ plus compact sur mobile
-                  p: { xs: 2, sm: 3, md: 3.5 },
-                  textAlign: "center",
-                  borderRadius: { xs: 2.5, md: 3 },
-                  border: "1px solid",
-                  borderColor: "rgba(95, 65, 46, 0.12)",
-                  boxShadow: "0 10px 28px rgba(0,0,0,0.06)",
-                  transition:
-                    "transform 180ms ease, box-shadow 180ms ease, border-color 180ms ease",
-
-                  // ✅ hover seulement desktop (meilleur UX sur tactile)
-                  "&:hover": {
-                    transform: { xs: "none", md: "translateY(-3px)" },
-                    boxShadow: {
-                      xs: "0 10px 28px rgba(0,0,0,0.06)",
-                      md: "0 14px 34px rgba(0,0,0,0.09)",
-                    },
-                    borderColor: {
-                      xs: "rgba(95, 65, 46, 0.12)",
-                      md: "rgba(95, 65, 46, 0.22)",
-                    },
-                  },
-                }}
-              >
-                <Stack
-                  spacing={{ xs: 1.2, md: 1.5 }}
-                  alignItems="center"
-                  justifyContent="center"
-                  sx={{ flexGrow: 1 }}
-                >
-                  <Box
-                    aria-hidden
-                    sx={{
-                      // ✅ icône plus petite sur mobile
-                      width: { xs: 60, sm: 72, md: 78 },
-                      height: { xs: 60, sm: 72, md: 78 },
-                      borderRadius: 3,
-                      display: "grid",
-                      placeItems: "center",
-                      bgcolor: "rgba(95, 65, 46, 0.08)",
-                      color: BROWN,
-                      "& svg": { fontSize: { xs: 34, sm: 40, md: 42 } },
-                    }}
-                  >
-                    {it.icon}
-                  </Box>
-
-                  <Typography
-                    variant="h6"
-                    sx={{
-                      fontWeight: 700,
-                      letterSpacing: "0.08em",
-                      textTransform: "uppercase",
-                      color: BROWN,
-                      fontSize: { xs: 14, sm: 15, md: 16 }, // ✅ plus petit sur mobile
-                    }}
-                  >
-                    {it.title}
-                  </Typography>
-
-                  <Typography
-                    sx={{
-                      maxWidth: 360,
-                      mx: "auto",
-                      lineHeight: { xs: 1.55, md: 1.7 },
-                      color: "rgba(95, 65, 46, 0.65)",
-                      fontSize: { xs: "0.95rem", sm: "1rem", md: "1.05rem" }, // ✅ responsive
-                    }}
-                  >
-                    {it.description}
-                  </Typography>
-                </Stack>
-              </Paper>
-            </Grid>
-          ))}
-        </Grid>
-      </Container>
-    </Box>
+              {it.icon}
+            </Box>
+            <Box>
+              <Typography component="h3" sx={{ fontWeight: 800, color: "primary.main" }}>
+                {it.title}
+              </Typography>
+              <Typography sx={{ fontSize: 15.5, lineHeight: 1.4 }}>
+                {it.description}
+              </Typography>
+            </Box>
+          </Box>
+        ))}
+      </Box>
+    </Section>
   );
 }

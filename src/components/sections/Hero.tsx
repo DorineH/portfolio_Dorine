@@ -1,157 +1,97 @@
 "use client";
 
 import { Avatar, Box, Button, Stack, Typography } from "@mui/material";
-import LaunchIcon from "@mui/icons-material/Launch";
 import DownloadIcon from "@mui/icons-material/Download";
-
-const legoColors = [
-  "#f6c1d9", // pastel pink
-  "#cfe9ff", // pastel blue
-  "#d7f7d9", // pastel mint
-  "#fff3bf", // pastel yellow
-  "#e6d8ff", // pastel lavender
-  "#ffe0cc", // pastel peach
-];
-
-function LegoChip({
-  label,
-  colorIndex = 0,
-}: {
-  label: string;
-  colorIndex?: number;
-}) {
-  const bg = legoColors[colorIndex % legoColors.length];
-  // const textColor = "#111"; // dark text for good contrast on pastel backgrounds
-
-  return (
-    <Box
-      component="span"
-      sx={{
-        display: "inline-flex",
-        alignItems: "center",
-        bgcolor: bg,
-        color: "#111",
-        fontWeight: 700,
-        borderRadius: "10px",
-        px: 1.5,
-        py: 0.6,
-        mr: 1,
-        mb: 1,
-        boxShadow: "0 3px 0 rgba(0,0,0,0.12)",
-      }}
-    >
-      {/* <Box component="span" sx={{ pl: 2 }}> */}
-      {label}
-      {/* </Box> */}
-    </Box>
-  );
-}
+import GitHubIcon from "@mui/icons-material/GitHub";
+import { motion } from "framer-motion";
+import Bricks from "../Bricks";
+import { GITHUB } from "@/contact";
 
 export default function Hero() {
   return (
     <Box
+      component="section"
+      id="accueil"
       sx={{
         display: "flex",
-        alignItems: { xs: "center", sm: "flex-start" },
-        gap: 6,
-        flexDirection: { xs: "column", sm: "row" },
-        textAlign: { xs: "center", sm: "left" },
+        alignItems: { xs: "flex-start", md: "center" },
+        gap: { xs: 3, md: 7 },
+        flexDirection: { xs: "column", md: "row" },
+        px: { xs: 0, md: 4 },
       }}
     >
-      {/* Photo */}
-      <Box
-        sx={{
-          flex: "0 0 auto",
-          display: { xs: "none", sm: "block" },
-        }}
+      <motion.div
+        initial={{ scale: 0.8, rotate: -8 }}
+        animate={{ scale: 1, rotate: 0 }}
+        transition={{ type: "spring", stiffness: 180, damping: 14 }}
+        style={{ flex: "0 0 auto" }}
       >
         <Avatar
           src="/photo_cv.jpg"
           alt="Portrait de Dorine Henry"
           sx={{
-            width: { sm: 140, md: 200, lg: 240 },
-            height: { sm: 140, md: 200, lg: 240 },
+            width: { xs: 120, sm: 180, md: 270 },
+            height: { xs: 120, sm: 180, md: 270 },
             border: (t) => `6px solid ${t.palette.primary.main}`,
           }}
         />
-      </Box>
+      </motion.div>
 
-      {/* Texte */}
       <Box sx={{ flex: 1, minWidth: 0 }}>
-        <Typography
-          variant="h1"
-          gutterBottom
-          className="domino-title"
-          textAlign={"justify"}
-        >
-          Développeuse web freelance — <br className="desktop-break" /> je crée
-          des sites modernes et performants
+        <Typography variant="h1" className="domino-title" sx={{ mb: 2 }}>
+          Développeuse web full stack JavaScript et TypeScript
         </Typography>
 
-        <Typography sx={{ opacity: 0.9, mb: 2, textAlign: "justify" }}>
-          Développeuse web freelance spécialisée dans la création de sites
-          internet modernes et performants pour indépendants et petites
-          entreprises. J&apos;accompagne mes clients de l&apos;idée à la mise en
-          ligne en concevant des sites clairs, rapides et adaptés à leurs
-          besoins. Mon objectif : vous aider à développer votre visibilité en
-          ligne avec un site professionnel et efficace.
+        <Typography sx={{ mb: 3, maxWidth: "62ch", fontSize: { md: 18 } }}>
+          Diplômée d’un Bac+5 en informatique, j’ai passé 2 ans et 4
+          mois en alternance chez Acensi France à développer des applications
+          web, de l’API à l’interface, tests compris. J’ai aussi
+          travaillé en vente et en boulangerie. Je vis à Bar-le-Duc et je suis
+          disponible immédiatement.
         </Typography>
+
+        <Box sx={{ mb: 4 }}>
+          <Bricks
+            large
+            delay={0.35}
+            items={[
+              "Next.js",
+              "React",
+              "TypeScript",
+              "NestJS",
+              "PostgreSQL",
+              "MongoDB",
+              "Cypress",
+              "Jest",
+            ]}
+          />
+        </Box>
 
         <Stack
           direction="row"
+          useFlexGap
           flexWrap="wrap"
-          mb={3}
-          justifyContent={{ xs: "center", sm: "flex-start" }}
+          spacing={1.5}
         >
-          {[
-            "Next.js",
-            "React",
-            "TypeScript",
-            "NestJS",
-            "PostgreSQL",
-            "MongoDB",
-            "Cypress",
-            "Jest",
-          ].map((s, i) => (
-            <LegoChip key={s} label={s} colorIndex={i} />
-          ))}
-        </Stack>
-
-        <Stack
-          direction={{ xs: "column", sm: "row" }}
-          spacing={{ xs: 1.5, sm: 2 }}
-          sx={{
-            width: "100%",
-            alignItems: { xs: "stretch", sm: "center" },
-            justifyContent: { xs: "center", sm: "flex-start" },
-          }}
-        >
-          <Button
-            href="#contact"
-            fullWidth
-            sx={{ width: { xs: "100%", sm: "auto" } }}
-          >
-            Me contacter
-          </Button>
-          <Button
-            href="https://github.com/DorineH"
-            target="_blank"
-            rel="noreferrer"
-            variant="outlined"
-            endIcon={<LaunchIcon />}
-            fullWidth
-            sx={{ width: { xs: "100%", sm: "auto" } }}
-          >
-            GitHub
-          </Button>
+          <Button href="#contact">Me contacter</Button>
           <Button
             href="/Cv_Dorine_Henry.pdf"
             variant="outlined"
             endIcon={<DownloadIcon />}
-            fullWidth
-            sx={{ width: { xs: "100%", sm: "auto" } }}
           >
             Télécharger mon CV
+          </Button>
+          <Button
+            href={GITHUB}
+            target="_blank"
+            rel="noreferrer"
+            variant="outlined"
+            endIcon={<GitHubIcon />}
+          >
+            GitHub
+          </Button>
+          <Button href="#vente-boulangerie" variant="outlined">
+            Vente et boulangerie
           </Button>
         </Stack>
       </Box>

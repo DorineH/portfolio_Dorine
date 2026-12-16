@@ -4,6 +4,7 @@ import * as React from "react";
 import {
   Box,
   Button,
+  ButtonBase,
   Chip,
   Dialog,
   DialogActions,
@@ -16,26 +17,18 @@ import {
 import LaunchIcon from "@mui/icons-material/Launch";
 import CloseRoundedIcon from "@mui/icons-material/CloseRounded";
 import CodeRoundedIcon from "@mui/icons-material/CodeRounded";
+import WorkRoundedIcon from "@mui/icons-material/WorkRounded";
+import FavoriteRoundedIcon from "@mui/icons-material/FavoriteRounded";
+import GrassRoundedIcon from "@mui/icons-material/GrassRounded";
 import ProjectVideo from "./ProjectVideo";
-
-const pastel = [
-  "#f6c1d9",
-  "#cfe9ff",
-  "#d7f7d9",
-  "#fff3bf",
-  "#e6d8ff",
-  "#ffe0cc",
-];
-
-type ProjectVideo =
-  | { type: "url"; src: string }
-  | { type: "youtube"; id: string }
-  | { type: "vimeo"; id: string };
+import Section from "../Section";
+import { pastel } from "../Bricks";
 
 type CodeLink = { label: string; href: string };
 
 const projects: Array<{
   title: string;
+  icon: React.ReactNode;
   subtitle: string;
   desc: string | string[];
   tech: string[];
@@ -49,14 +42,14 @@ const projects: Array<{
   };
 }> = [
   {
-    title: "Site web qui centralisé toutes les offres d'emploie de IinkedIn",
-    subtitle: "Projet perso – Vue.js, Python, PostgresSQL, N8N, Supabase",
+    title: "Agrégateur d’offres d’emploi LinkedIn",
+    icon: <WorkRoundedIcon />,
+    subtitle: "Projet perso",
     desc: [
-      "Le projet permet d’obtenir les dernières offres d’emploi publiées sur LinkedIn. Le backend, développé en Python, se connecte à une base de données PostgreSQL.",
-      "Celle-ci est alimentée automatiquement grâce à un service N8N, qui récupère",
-      "et enregistre les nouvelles offres publiées sur LinkedIn. Le front est fait en Vue.js",
+      "Ce site centralise les dernières offres d’emploi publiées sur LinkedIn, avec un moteur de recherche.",
+      "Un service n8n récupère automatiquement les nouvelles offres, les enregistre dans une base PostgreSQL et envoie des notifications Discord. Le back-end est en Python et le front-end en Vue.js.",
     ],
-    tech: ["Vue.js", "Python", "PostgresSQL", "N8N", "Supabase"],
+    tech: ["Vue.js", "Python", "PostgreSQL", "n8n", "Supabase"],
     links: {
       demo: "https://projet-linkedin-front.vercel.app/search",
       code: [
@@ -72,17 +65,17 @@ const projects: Array<{
     },
   },
   {
-    title: "PWA relation à distance",
-    subtitle: "Projet perso – NextJS, NestJS, MongoDB",
+    title: "PWA pour les relations à distance",
+    icon: <FavoriteRoundedIcon />,
+    subtitle: "Projet école",
     desc: [
-      "Développement d’une application pour les couples à distance : choix technique, conception UX, budgétisation, communication et développement du MVP.",
-      "Ce que j'ai réalisé :",
-      "- Définir et justifié les  choix des technologiques utilisées (stack technique).",
-      "- Gestion de projet (organisation, répartition des tâches, suivi). simuler la gestion d’une equipe",
-      "- Réalisation de maquettes et prototypage.",
-      "- Élaboration de la stratégie de communication et marketing.",
-      "- Budgétisation du projet.",
-      "- Développement du MVP en Next.js, NestJS et base de donnée noSQL MongoDB.",
+      "Une application pour les couples à distance, menée de l’idée au MVP. Ce que j’ai réalisé :",
+      "– choix de la stack technique et justification ;",
+      "– gestion de projet : organisation, répartition des tâches, suivi, simulation de gestion d’équipe ;",
+      "– maquettes et prototypage ;",
+      "– stratégie de communication et marketing ;",
+      "– budget du projet ;",
+      "– développement du MVP avec Next.js, NestJS et MongoDB.",
     ],
     tech: ["Next.js", "NestJS", "MongoDB", "PWA"],
     video: {
@@ -108,9 +101,10 @@ const projects: Array<{
   //   links: { demo: "#", code: "https://github.com/DorineH/fertilizer-project-compet-kaggle/blob/master/README.md" },
   // },
   {
-    title: "Kaggle – Predicting Optimal Fertilizers",
-    subtitle: "Projet école – Python, LightGBM",
-    desc: "Optimisation d'un modèle LightGBM avec pipeline complet (prétraitement, features, CV).",
+    title: "Kaggle : Predicting Optimal Fertilizers",
+    icon: <GrassRoundedIcon />,
+    subtitle: "Projet école",
+    desc: "Compétition Kaggle : optimisation d’un modèle LightGBM avec un pipeline complet (prétraitement, feature engineering, validation croisée).",
     tech: ["Python", "LightGBM", "Pandas"],
     links: {
       demo: "#",
@@ -124,118 +118,123 @@ const projects: Array<{
   },
 ];
 
+/** Dossier qui s'ouvre au survol ou au focus et laisse sortir ses feuilles. */
 function FolderCard({
   color,
   title,
+  icon,
   onClick,
 }: {
   color: string;
   title: string;
+  icon: React.ReactNode;
   onClick: () => void;
 }) {
+  const ease = "transform 420ms cubic-bezier(.3,1.4,.5,1)";
+  const sheet = {
+    position: "absolute",
+    left: "9%",
+    right: "9%",
+    top: "14%",
+    bottom: "8%",
+    borderRadius: "6px",
+    bgcolor: "#fff",
+    border: "1px solid rgba(70,38,9,0.18)",
+    transition: ease,
+  } as const;
+  const opened = {
+    "& .flap": { transform: "rotateX(-38deg)" },
+    "& .sheet-a": { transform: "translateY(-30%) rotate(-5deg)" },
+    "& .sheet-b": { transform: "translateY(-20%) rotate(3deg)" },
+  };
+
   return (
-    <Box
-      role="button"
-      tabIndex={0}
+    <ButtonBase
       onClick={onClick}
-      onKeyDown={(e) => {
-        if (e.key === "Enter" || e.key === " ") onClick();
-      }}
+      aria-haspopup="dialog"
+      disableRipple
       sx={{
-        cursor: "pointer",
-        userSelect: "none",
-        outline: "none",
-        display: "grid",
-        gap: 1,
-        justifyItems: "center",
-        p: 1,
-        borderRadius: 3,
-        "&:focus-visible": {
-          boxShadow: `0 0 0 3px rgba(0,0,0,0.12)`,
+        display: "flex",
+        flexDirection: "column",
+        justifyContent: "flex-start",
+        gap: 2,
+        pt: 4,
+        width: "100%",
+        maxWidth: 270,
+        fontFamily: "inherit",
+        borderRadius: "12px",
+        "@media (hover:hover)": { "&:hover": opened },
+        "&.Mui-focusVisible": {
+          ...opened,
+          outline: "3px solid #5f412e",
+          outlineOffset: 6,
         },
+        "@media (prefers-reduced-motion:reduce)": { "& *": { transition: "none !important" } },
       }}
     >
-      {/* Dossier */}
       <Box
-        sx={{
-          position: "relative",
-          width: { xs: 150, sm: 170, md: 190 },
-          height: { xs: 110, sm: 120, md: 130 },
-          borderRadius: 3,
-          background: color,
-          boxShadow: "0 14px 35px rgba(0,0,0,0.12)",
-          transition: "transform 160ms ease, box-shadow 160ms ease",
-          "&:hover": {
-            transform: "translateY(-6px)",
-            boxShadow: "0 18px 48px rgba(0,0,0,0.18)",
-          },
-
-          // petit grain léger
-          "&::after": {
-            content: '""',
+        aria-hidden
+        sx={{ position: "relative", width: "100%", aspectRatio: "10 / 7", perspective: 700 }}
+      >
+        {/* Dos du dossier et onglet */}
+        <Box
+          sx={{
             position: "absolute",
             inset: 0,
-            borderRadius: 3,
-            background:
-              "radial-gradient(circle at 20% 20%, rgba(255,255,255,0.35), transparent 45%), radial-gradient(circle at 80% 30%, rgba(255,255,255,0.25), transparent 40%)",
-            pointerEvents: "none",
-          },
-        }}
-      >
-        {/* Onglet du dossier */}
-        <Box
-          sx={{
-            position: "absolute",
-            top: -10,
-            left: 16,
-            width: "42%",
-            height: 26,
-            borderTopLeftRadius: 14,
-            borderTopRightRadius: 14,
-            borderBottomLeftRadius: 10,
-            borderBottomRightRadius: 10,
-            background: color,
-            filter: "brightness(0.98)",
-            boxShadow: "0 10px 18px rgba(0,0,0,0.10)",
+            borderRadius: "4px 14px 14px 14px",
+            bgcolor: color,
+            filter: "brightness(0.9)",
+            "&::before": {
+              content: '""',
+              position: "absolute",
+              left: 0,
+              top: -16,
+              width: "42%",
+              height: 18,
+              borderRadius: "10px 10px 0 0",
+              bgcolor: "inherit",
+            },
           }}
         />
-
-        {/* “feuille” interne */}
+        <Box className="sheet-a" sx={sheet} />
         <Box
+          className="sheet-b"
           sx={{
-            position: "absolute",
-            left: 14,
-            right: 14,
-            top: 26,
-            bottom: 14,
-            borderRadius: 2,
-            background: "rgba(255,255,255,0.55)",
-            border: "1px solid rgba(0,0,0,0.06)",
+            ...sheet,
+            backgroundImage:
+              "repeating-linear-gradient(transparent 0 9px, rgba(70,38,9,0.16) 9px 11px)",
+            backgroundClip: "content-box",
+            p: "8px 14px",
           }}
         />
+        {/* Rabat avant */}
+        <Box
+          className="flap"
+          sx={{
+            position: "absolute",
+            left: 0,
+            right: 0,
+            bottom: 0,
+            height: "72%",
+            borderRadius: "12px",
+            bgcolor: color,
+            borderTop: "2px solid rgba(255,255,255,0.75)",
+            boxShadow: "0 12px 24px rgba(70,38,9,0.18)",
+            transformOrigin: "50% 100%",
+            transition: ease,
+            display: "grid",
+            placeItems: "center",
+            color: "primary.main",
+            "& svg": { fontSize: { xs: 40, md: 54 } },
+          }}
+        >
+          {icon}
+        </Box>
       </Box>
-
-      {/* Titre sous le dossier */}
-      <Typography
-        variant="subtitle2"
-        sx={{
-          maxWidth: 220,
-          textAlign: "center",
-          fontWeight: 800,
-          lineHeight: 1.2,
-          display: "-webkit-box",
-          WebkitLineClamp: 2,
-          WebkitBoxOrient: "vertical",
-          overflow: "hidden",
-        }}
-      >
+      <Typography sx={{ textAlign: "center", fontWeight: 800, lineHeight: 1.3 }}>
         {title}
       </Typography>
-
-      <Typography variant="caption" sx={{ opacity: 0.65 }}>
-        Cliquer pour ouvrir
-      </Typography>
-    </Box>
+    </ButtonBase>
   );
 }
 
@@ -257,38 +256,27 @@ export default function Projects() {
   };
 
   return (
-    <Box
-      component="section"
+    <Section
       id="projects"
-      sx={{
-        position: "relative",
-        py: { xs: 4, md: 6 },
-        px: { xs: 2, md: 4 },
-        borderRadius: 2,
-        overflow: "hidden",
-      }}
+      title="Mes projets"
+      intro="Ouvrez un dossier pour voir le projet, sa démo et son code."
     >
-      <Typography variant="h2" gutterBottom className="the-lego-movie-title">
-        Projets realises
-      </Typography>
-
-      {/* Grille de dossiers */}
       <Box
         sx={{
           display: "grid",
-          gap: 2,
+          gap: { xs: 2.5, md: 6 },
           gridTemplateColumns: {
-            xs: "repeat(2, 1fr)",
-            sm: "repeat(3, 1fr)",
-            md: "repeat(4, 1fr)",
+            xs: "repeat(2, minmax(0, 1fr))",
+            md: "repeat(3, minmax(0, 1fr))",
           },
-          alignItems: "start",
+          justifyItems: "center",
         }}
       >
         {projects.map((p, idx) => (
           <FolderCard
             key={p.title}
             title={p.title}
+            icon={p.icon}
             color={pastel[idx % pastel.length]}
             onClick={() => handleOpen(idx)}
           />
@@ -303,7 +291,7 @@ export default function Projects() {
         maxWidth="md"
         PaperProps={{
           sx: {
-            borderRadius: 4,
+            borderRadius: "20px",
             overflow: "hidden",
           },
         }}
@@ -353,13 +341,13 @@ export default function Projects() {
               {Array.isArray(active?.desc) ? (
                 <Stack spacing={1}>
                   {active?.desc.map((line, i) => (
-                    <Typography key={i} variant="body2">
+                    <Typography key={i} >
                       {line}
                     </Typography>
                   ))}
                 </Stack>
               ) : (
-                <Typography variant="body2">{active?.desc}</Typography>
+                <Typography>{active?.desc}</Typography>
               )}
             </Box>
 
@@ -409,6 +397,6 @@ export default function Projects() {
           <Button onClick={handleClose}>Fermer</Button>
         </DialogActions>
       </Dialog>
-    </Box>
+    </Section>
   );
 }

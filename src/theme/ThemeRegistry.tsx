@@ -32,6 +32,7 @@ const makeTheme = (mode: PaletteMode) =>
     },
     shape: { borderRadius: 14 },
     typography: {
+      fontFamily: "inherit",
       h1: { fontWeight: 800, fontSize: "clamp(2rem,4.2vw,3.25rem)" },
       h2: { fontWeight: 700, fontSize: "clamp(1.5rem,3vw,2.25rem)" },
       h3: { fontWeight: 700 },

@@ -1,30 +1,29 @@
-"use client"
+"use client";
 
 import { Box, Container, Link, Stack, Typography } from "@mui/material";
+import { EMAIL, GITHUB, LINKEDIN } from "@/contact";
 
 export default function Footer() {
   return (
     <Box
       component="footer"
-      sx={{ mt: 8, py: 6, borderTop: (t) => `1px solid ${t.palette.divider}` }}
+      sx={{ mt: 4, py: 4, borderTop: (t) => `1px solid ${t.palette.divider}` }}
     >
-      <Container>
+      <Container maxWidth="xl">
         <Stack
           direction={{ xs: "column", sm: "row" }}
           spacing={2}
           justifyContent="space-between"
           alignItems="center"
+          sx={{ px: { md: 4 } }}
         >
           <Typography>© {new Date().getFullYear()} Dorine Henry</Typography>
-          <Stack direction="row" spacing={2}>
-            <Link href="mailto:dorine.h13@gmail.com">Email</Link>
-            <Link href="https://github.com/DorineH" target="_blank">
+          <Stack direction="row" spacing={3}>
+            <Link href={`mailto:${EMAIL}`}>E-mail</Link>
+            <Link href={GITHUB} target="_blank" rel="noreferrer">
               GitHub
             </Link>
-            <Link
-              href="https://www.linkedin.com/in/dorine-henry/"
-              target="_blank"
-            >
+            <Link href={LINKEDIN} target="_blank" rel="noreferrer">
               LinkedIn
             </Link>
           </Stack>
